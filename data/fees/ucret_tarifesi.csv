@@ -1,0 +1,25 @@
+id,urun,islem,kanal,ucret,aciklama,gecerlilik
+F001,Klasik Kredi Kartı,Yıllık kart aidatı,Tümü,0 TL,Klasik kartta aidat alınmaz.,2026-09-01
+F002,Gold Kredi Kartı,Yıllık kart aidatı,Tümü,1.250 TL,Son 12 ayda 120.000 TL ve üzeri harcamada iade edilir.,2026-09-01
+F003,Platinum Kredi Kartı,Yıllık kart aidatı,Tümü,3.500 TL,Havalimanı salonu ve seyahat sigortası dahildir.,2026-09-01
+F004,Tüm Kredi Kartları,Ek kart yıllık ücreti,Tümü,250 TL,İlk ek kart ücretsizdir.,2026-09-01
+F005,Tüm Kredi Kartları,Kart yenileme / yeniden basım,Tümü,150 TL,Kayıp/çalıntı nedeniyle yenilemede ücret alınmaz.,2026-09-01
+F006,Tüm Kredi Kartları,Nakit avans işlem ücreti,ATM,Tutarın %1'i (en az 35 TL),Yurt içi ATM'lerden nakit avans.,2026-09-01
+F007,Tüm Kredi Kartları,Yurt dışı nakit çekim ücreti,ATM,Tutarın %3'ü,Kur farkı ayrıca uygulanır.,2026-09-01
+F008,Gold Kredi Kartı,Yurt dışı harcama kur farkı komisyonu,Tümü,"%1,5",Döviz işlemlerinde uygulanır.,2026-09-01
+F009,Platinum Kredi Kartı,Yurt dışı harcama kur farkı komisyonu,Tümü,%1,Döviz işlemlerinde uygulanır.,2026-09-01
+F010,Tüm Kredi Kartları,Hesap özeti kağıt gönderim ücreti,Posta,12 TL,E-posta ile gönderimde ücret alınmaz.,2026-09-01
+F011,Banka Kartı,Kart yenileme / yeniden basım,Tümü,75 TL,İlk basım ücretsizdir.,2026-09-01
+F012,Vadesiz TL Hesap,Hesap işletim ücreti,Tümü,0 TL,Hesap işletim ücreti alınmaz.,2026-09-01
+F013,Havale,DemoBank içi havale,Mobil / İnternet,0 TL,7/24 ücretsiz.,2026-09-01
+F014,Havale,DemoBank içi havale,Şube,25 TL,Şube işlem ücreti.,2026-09-01
+F015,FAST,FAST transfer (0 - 6.300 TL),Mobil / İnternet,0 TL,Bu tutar aralığında ücret alınmaz.,2026-09-01
+F016,FAST,FAST transfer (6.300 TL üzeri),Mobil / İnternet,"9,50 TL",Azami FAST tutarı 100.000 TL'dir.,2026-09-01
+F017,EFT,EFT (tutardan bağımsız),Mobil / İnternet,"9,50 TL",Hafta içi 08:30-17:00 arası gerçekleşir.,2026-09-01
+F018,EFT,EFT (tutardan bağımsız),Şube,65 TL,Şubeden verilen EFT talimatları.,2026-09-01
+F019,İhtiyaç Kredisi,Kredi tahsis ücreti,Tümü,Kredi tutarının binde 5'i,Yasal üst sınır dahilinde.,2026-10-01
+F020,İhtiyaç Kredisi,Erken ödeme tazminatı (36 aya kadar),Tümü,Erken ödenen anaparanın %1'i,Kalan vade 36 ay ve altı.,2026-10-01
+F021,DemoPuan Mağazası,Kargo ücreti (750 TL altı sipariş),Online,"49,90 TL",750 TL ve üzeri siparişlerde ücretsiz.,2026-07-01
+F022,DemoPuan Mağazası,İade kargo ücreti,Online,0 TL,İade kargosu ücretsizdir.,2026-07-01
+F023,Tüm Kredi Kartları,İşlem itirazı (chargeback) ücreti,Tümü,0 TL,İtiraz başvurusu ücretsizdir.,2026-08-15
+F024,Tüm Kredi Kartları,Limit aşım ücreti,Tümü,0 TL,Limit aşımına izin verilmez.,2026-09-01

@@ -1,4 +1,4 @@
-.PHONY: install test lint db
+.PHONY: install test lint db ingest
 
 install:
 	pip install -e ".[dev]"
@@ -11,3 +11,6 @@ lint:
 
 db:
 	docker compose up -d postgres
+
+ingest:
+	python -m finagent.rag.ingest --backend $${VECTOR_BACKEND:-pgvector}
