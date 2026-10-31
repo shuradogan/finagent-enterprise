@@ -1,0 +1,32 @@
+{"qid": "q01", "query": "Gold kartın yıllık aidatı ne kadar?", "relevant": ["ucret_tarifesi#F002", "kredi_kartlari#2"]}
+{"qid": "q02", "query": "Platinum kart için senelik ücret", "relevant": ["ucret_tarifesi#F003", "kredi_kartlari#3"]}
+{"qid": "q03", "query": "Klasik kartta aidat var mı", "relevant": ["ucret_tarifesi#F001", "kredi_kartlari#1"]}
+{"qid": "q04", "query": "Gold kart aidatını geri almak için ne kadar harcamam lazım", "relevant": ["kredi_kartlari#2", "ucret_tarifesi#F002"]}
+{"qid": "q05", "query": "ek kart ücretli mi", "relevant": ["ucret_tarifesi#F004"]}
+{"qid": "q06", "query": "kartım çalındı ne yapmalıyım", "relevant": ["kredi_kartlari#5"]}
+{"qid": "q07", "query": "kartı kalıcı kapatmadan geçici olarak kullanıma kapatabilir miyim", "relevant": ["kredi_kartlari#6"]}
+{"qid": "q08", "query": "yeni kartım kaç günde gelir kayıp bildiriminden sonra", "relevant": ["kredi_kartlari#5", "sikayet#SK-2026-0110"]}
+{"qid": "q09", "query": "temassız ödemede şifre hangi tutardan sonra sorulur", "relevant": ["kredi_kartlari#7"]}
+{"qid": "q10", "query": "asgari ödeme oranı", "relevant": ["kredi_kartlari#4"]}
+{"qid": "q11", "query": "ATM'den kredi kartıyla nakit çekersem ne kesilir", "relevant": ["ucret_tarifesi#F006", "sikayet#SK-2026-0111"]}
+{"qid": "q12", "query": "yurt dışında Gold kartla alışverişte komisyon", "relevant": ["ucret_tarifesi#F008", "kredi_kartlari#2"]}
+{"qid": "q13", "query": "başka bankaya gece para gönderebilir miyim", "relevant": ["hesap_ve_para_transferi#2"]}
+{"qid": "q14", "query": "EFT hangi saatlerde gerçekleşir", "relevant": ["hesap_ve_para_transferi#3", "sikayet#SK-2026-0105"]}
+{"qid": "q15", "query": "mobil uygulamadan EFT masrafı", "relevant": ["ucret_tarifesi#F017"]}
+{"qid": "q16", "query": "şubeden havale yapmanın bedeli", "relevant": ["ucret_tarifesi#F014"]}
+{"qid": "q17", "query": "FAST ile en fazla ne kadar gönderilir", "relevant": ["hesap_ve_para_transferi#2", "ucret_tarifesi#F016"]}
+{"qid": "q18", "query": "günlük transfer limitimi nasıl yükseltirim", "relevant": ["hesap_ve_para_transferi#4", "sikayet#SK-2026-0121"]}
+{"qid": "q19", "query": "yanlış IBAN'a para yolladım geri alınır mı", "relevant": ["hesap_ve_para_transferi#5", "sikayet#SK-2026-0112"]}
+{"qid": "q20", "query": "harcamaya itiraz için son gün", "relevant": ["islem_itirazi_politikasi#1", "sikayet#SK-2026-0113"]}
+{"qid": "q21", "query": "aynı işlem iki kere çekilmiş", "relevant": ["islem_itirazi_politikasi#4", "sikayet#SK-2026-0102"]}
+{"qid": "q22", "query": "itiraz sonuçlanması ne kadar sürer", "relevant": ["islem_itirazi_politikasi#3"]}
+{"qid": "q23", "query": "itiraz incelenirken para hesabıma geçer mi", "relevant": ["islem_itirazi_politikasi#3"]}
+{"qid": "q24", "query": "itiraz için hangi belgeler gerekiyor", "relevant": ["islem_itirazi_politikasi#2"]}
+{"qid": "q25", "query": "puan mağazası cayma hakkı süresi", "relevant": ["puan_magazasi_siparis_iade#2"]}
+{"qid": "q26", "query": "parfüm iade edebilir miyim ambalajı açıldı", "relevant": ["puan_magazasi_siparis_iade#3", "sikayet#SK-2026-0109"]}
+{"qid": "q27", "query": "iade param karta ne zaman yansır", "relevant": ["puan_magazasi_siparis_iade#4", "sikayet#SK-2026-0104"]}
+{"qid": "q28", "query": "kargoya verilen siparişi iptal etmek", "relevant": ["puan_magazasi_siparis_iade#1"]}
+{"qid": "q29", "query": "ürün kırık geldi", "relevant": ["puan_magazasi_siparis_iade#5", "sikayet#SK-2026-0117"]}
+{"qid": "q30", "query": "krediyi erken kapatırsam ceza öder miyim", "relevant": ["ihtiyac_kredisi#2", "ucret_tarifesi#F020"]}
+{"qid": "q31", "query": "ihtiyaç kredisi dosya masrafı", "relevant": ["ihtiyac_kredisi#1", "ucret_tarifesi#F019"]}
+{"qid": "q32", "query": "kredi en uzun kaç ay vadeli", "relevant": ["ihtiyac_kredisi#0"]}

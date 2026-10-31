@@ -1,4 +1,4 @@
-.PHONY: install test lint db ingest
+.PHONY: install test lint db ingest bench-retrieval
 
 install:
 	pip install -e ".[dev]"
@@ -14,3 +14,6 @@ db:
 
 ingest:
 	python -m finagent.rag.ingest --backend $${VECTOR_BACKEND:-pgvector}
+
+bench-retrieval:
+	python benchmarks/retrieval/compare_backends.py --backends $${BACKENDS:-memory}

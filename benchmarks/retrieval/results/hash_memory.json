@@ -1,0 +1,42 @@
+[
+  {
+    "config": "memory · dense",
+    "n": 32,
+    "hit@5": 1.0,
+    "recall@5": 0.984,
+    "mrr@10": 0.862,
+    "ndcg@5": 0.869,
+    "p50_ms": 0.14,
+    "p95_ms": 0.22
+  },
+  {
+    "config": "memory · BM25",
+    "n": 32,
+    "hit@5": 0.969,
+    "recall@5": 0.969,
+    "mrr@10": 0.911,
+    "ndcg@5": 0.908,
+    "p50_ms": 0.15,
+    "p95_ms": 0.47
+  },
+  {
+    "config": "memory · hybrid (RRF)",
+    "n": 32,
+    "hit@5": 1.0,
+    "recall@5": 0.984,
+    "mrr@10": 0.898,
+    "ndcg@5": 0.904,
+    "p50_ms": 0.31,
+    "p95_ms": 1.03
+  },
+  {
+    "config": "memory · hybrid + rerank",
+    "n": 32,
+    "hit@5": 1.0,
+    "recall@5": 0.984,
+    "mrr@10": 0.889,
+    "ndcg@5": 0.897,
+    "p50_ms": 2.31,
+    "p95_ms": 2.99
+  }
+]

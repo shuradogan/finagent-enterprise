@@ -65,6 +65,12 @@ def make_store(settings: Settings) -> VectorStore:
         from finagent.rag.stores.pgvector import PgVectorStore
 
         return PgVectorStore(settings.database_url)
+    if settings.vector_backend == "azure_search":
+        from finagent.rag.stores.azure_search import AzureSearchStore
+
+        return AzureSearchStore(settings.azure_search_endpoint, settings.azure_search_api_key,
+                                settings.azure_search_index, settings.embedding_dim,
+                                semantic=settings.azure_search_semantic)
     return InMemoryVectorStore()
 
 
