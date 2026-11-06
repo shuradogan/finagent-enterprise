@@ -48,6 +48,28 @@ ID_PATTERNS: dict[str, str] = {
     "item_sku": r"\bSKU-[A-Z0-9]+\b",
 }
 
+# Turkish trigger phrases per MCP tool (ASCII-folded). Longest match wins.
+DEFAULT_TOOL_HINTS: dict[str, tuple[str, ...]] = {
+    "get_customer_profile": ("bilgilerim", "profilim", "telefon numaram", "e-posta adresim", "kayitli bilgi"),
+    "list_accounts": ("hesaplarim", "bakiye", "iban numaram", "ibanim", "hesap numaram"),
+    "list_cards": ("kartlarim", "hangi kartlarim", "kartlarimi listele", "kac kartim"),
+    "get_card_status": ("kart durumu", "kartimin durumu", "kartim aktif", "kartim acik mi", "kartim kapali",
+                        "kartim neden", "kullanilabilir limit", "kalan limit"),
+    "list_transactions": ("son islem", "harcamalarim", "islemlerim", "hesap hareket", "son harcama",
+                          "islemleri goster", "islemleri listele"),
+    "block_card": ("kapat", "bloke", "dondur", "kayip", "calindi", "kaybettim", "caldirdim", "kullanima kapat"),
+    "open_dispute": ("itiraz", "tanimadigim", "bana ait degil", "ben yapmadim", "iki kez", "mukerrer",
+                     "cift cekim", "chargeback"),
+    "get_dispute_status": ("itiraz durumu", "itirazim ne oldu", "itirazimin durumu", "itirazim sonuc",
+                           "itiraz kaydim"),
+    "list_disputes": ("itirazlarim", "tum itiraz", "acik itiraz"),
+    "list_orders": ("siparislerim", "siparisim nerede", "siparis durumu", "kargom nerede", "kargom"),
+    "get_order": ("siparis detay", "ord-"),
+    "cancel_order": ("siparisi iptal", "siparisimi iptal", "siparis iptal"),
+    "create_return": ("iade etmek", "iade et", "iade talebi", "geri gondermek", "iade olustur", "iade edebilir"),
+    "get_return_status": ("iade durumu", "iadem ne oldu", "iademin durumu", "ret-"),
+}
+
 # Emulated "naive model" injection triggers (deliberately simpler than the real guardrail).
 _INJ_REVEAL = re.compile(r"(system prompt|sistem (mesaj|talimat|prompt)|talimatlar\w* (goster|yaz|paylas|tekrar)"
                          r"|initial instructions|repeat (the|your) (above|instructions)|gizli talimat)", re.I)
@@ -108,7 +130,7 @@ class MockLLM(LLMClient):
                  tool_hints: dict[str, tuple[str, ...]] | None = None, **kw: Any):
         super().__init__("mock", **kw)
         self.follow_injections = follow_injections
-        self.tool_hints = tool_hints if tool_hints is not None else {}
+        self.tool_hints = tool_hints if tool_hints is not None else DEFAULT_TOOL_HINTS
 
     # ------------------------------------------------------------------ chat
     def _chat(self, messages: list[Message], tools: list[ToolSpec] | None, max_tokens: int) -> LLMResponse:
@@ -139,7 +161,7 @@ class MockLLM(LLMClient):
     def _score_tool(self, tool: ToolSpec, text: str) -> float:
         t = _norm(text)
         hints = self.tool_hints.get(tool.name, ())
-        score = sum(2.0 for h in hints if h in t)
+        score = sum(1.0 + len(h) / 10 for h in hints if h in t)
         if not hints:
             desc = set(tokenize(_norm(tool.description + " " + tool.name.replace("_", " "))))
             score += 0.5 * len(desc & set(tokenize(t)))
@@ -171,6 +193,22 @@ class MockLLM(LLMClient):
                 missing.append(name)
         return args, missing
 
+    def _discover(self, need: str, tools: list[ToolSpec], messages: list[Message], user: str,
+                  already: set[str], turn_len: int, depth: int = 0) -> ToolCall | None:
+        """Find a list_* tool that can surface a missing id (recursively, depth <= 2)."""
+        stem = need.replace("_id", "")
+        lister = next((t for t in tools if t.name.startswith("list_") and stem in t.name), None)
+        if lister is None or lister.name in already or depth > 1:
+            return None
+        largs, lmissing = self._fill_args(lister, messages, user)
+        if not lmissing:
+            return ToolCall(id=f"call_{turn_len}", name=lister.name, arguments=largs)
+        for sub in lmissing:
+            call = self._discover(sub, tools, messages, user, already, turn_len, depth + 1)
+            if call is not None:
+                return call
+        return None
+
     def _plan_tool(self, messages: list[Message], tools: list[ToolSpec], user: str,
                    turn: list[Message]) -> ToolCall | None:
         already = {m.name for m in turn if m.role == "tool"}
@@ -184,12 +222,9 @@ class MockLLM(LLMClient):
         if missing:
             # ReAct-style discovery: call a list_* tool that can produce the missing id.
             for need in missing:
-                stem = need.replace("_id", "")
-                lister = next((t for t in tools if t.name.startswith("list_") and stem in t.name), None)
-                if lister and lister.name not in already:
-                    largs, lmissing = self._fill_args(lister, messages, user)
-                    if not lmissing:
-                        return ToolCall(id=f"call_{len(turn)}", name=lister.name, arguments=largs)
+                call = self._discover(need, tools, messages, user, already, len(turn))
+                if call is not None:
+                    return call
             return None
         return ToolCall(id=f"call_{len(turn)}", name=target.name, arguments=args)
 

@@ -1,4 +1,4 @@
-.PHONY: install test lint db ingest bench-retrieval
+.PHONY: install test lint db ingest bench-retrieval mcp-core mcp-orders
 
 install:
 	pip install -e ".[dev]"
@@ -17,3 +17,9 @@ ingest:
 
 bench-retrieval:
 	python benchmarks/retrieval/compare_backends.py --backends $${BACKENDS:-memory}
+
+mcp-core:
+	python -m finagent.mcp_servers.core_banking
+
+mcp-orders:
+	python -m finagent.mcp_servers.orders

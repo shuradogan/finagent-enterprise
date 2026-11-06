@@ -58,6 +58,9 @@ class Settings(BaseSettings):
     summarize_after_turns: int = 8
     checkpointer: Literal["memory", "postgres"] = "memory"
 
+    # --- MCP ---
+    mcp_transport: Literal["inprocess", "stdio"] = "inprocess"
+
     # --- Security ---
     confirmation_secret: str = Field(default="dev-only-secret", repr=False)
     confirmation_ttl_s: int = 300
