@@ -42,6 +42,7 @@ class ConfirmationGate:
             "status": "confirmation_required",
             "action_id": f"act_{uuid.uuid4().hex[:12]}",
             "tool": tool,
+            "arguments": args,          # canonical args the token will be bound to
             "summary": summary,
             "expires_at": int(time.time()) + self.ttl_s,
         }

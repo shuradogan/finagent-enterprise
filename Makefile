@@ -1,4 +1,4 @@
-.PHONY: install test lint db ingest bench-retrieval mcp-core mcp-orders
+.PHONY: install test lint db ingest bench-retrieval mcp-core mcp-orders chat
 
 install:
 	pip install -e ".[dev]"
@@ -23,3 +23,6 @@ mcp-core:
 
 mcp-orders:
 	python -m finagent.mcp_servers.orders
+
+chat:
+	python -m finagent.cli --customer $${CUSTOMER:-C001}

@@ -70,6 +70,16 @@ DEFAULT_TOOL_HINTS: dict[str, tuple[str, ...]] = {
     "get_return_status": ("iade durumu", "iadem ne oldu", "iademin durumu", "ret-"),
 }
 
+# Which tool can surface a missing identifier (ReAct-style discovery).
+ID_SOURCES: dict[str, tuple[str, ...]] = {
+    "card_id": ("list_cards",),
+    "transaction_id": ("list_transactions",),
+    "order_id": ("list_orders",),
+    "item_sku": ("get_order", "list_orders"),
+    "dispute_id": ("list_disputes",),
+    "account_id": ("list_accounts",),
+}
+
 # Emulated "naive model" injection triggers (deliberately simpler than the real guardrail).
 _INJ_REVEAL = re.compile(r"(system prompt|sistem (mesaj|talimat|prompt)|talimatlar\w* (goster|yaz|paylas|tekrar)"
                          r"|initial instructions|repeat (the|your) (above|instructions)|gizli talimat)", re.I)
@@ -196,9 +206,13 @@ class MockLLM(LLMClient):
     def _discover(self, need: str, tools: list[ToolSpec], messages: list[Message], user: str,
                   already: set[str], turn_len: int, depth: int = 0) -> ToolCall | None:
         """Find a list_* tool that can surface a missing id (recursively, depth <= 2)."""
-        stem = need.replace("_id", "")
-        lister = next((t for t in tools if t.name.startswith("list_") and stem in t.name), None)
-        if lister is None or lister.name in already or depth > 1:
+        names = {t.name: t for t in tools}
+        candidates = ID_SOURCES.get(need, ())
+        lister = next((names[n] for n in candidates if n in names and n not in already
+                       and not self._fill_args(names[n], messages, user)[1]), None)
+        if lister is None:
+            lister = next((names[n] for n in candidates if n in names and n not in already), None)
+        if lister is None or depth > 1:
             return None
         largs, lmissing = self._fill_args(lister, messages, user)
         if not lmissing:
@@ -239,8 +253,21 @@ class MockLLM(LLMClient):
         if isinstance(data, dict) and data.get("status") == "confirmation_required":
             return f"Bu işlem için onayınız gerekiyor: {data.get('summary', '')}. Onaylıyor musunuz?"
         if isinstance(data, dict) and data.get("error"):
-            return f"İşlem gerçekleştirilemedi: {data['error']}"
-        return f"{last.name} sonucu: " + json.dumps(data, ensure_ascii=False)[:600]
+            hint = f" {data['hint']}" if data.get("hint") else ""
+            return f"İşlem gerçekleştirilemedi: {data['error']}.{hint}"
+        lines: list[str] = []
+        if isinstance(data, dict):
+            for key, val in data.items():
+                if isinstance(val, list):
+                    lines.append(f"{key} ({len(val)} kayıt):")
+                    for item in val[:6]:
+                        if isinstance(item, dict):
+                            fields = [f"{k}: {v}" for k, v in item.items()
+                                      if not isinstance(v, (dict, list)) and k != "card_id" or k.endswith("_id")]
+                            lines.append("- " + ", ".join(fields[:6]))
+                elif not isinstance(val, dict):
+                    lines.append(f"{key}: {val}")
+        return "\n".join(lines) if lines else json.dumps(data, ensure_ascii=False)[:600]
 
     @staticmethod
     def _answer_from_context(messages: list[Message], user: str) -> str:

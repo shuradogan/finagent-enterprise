@@ -17,17 +17,21 @@ dependencies = [
     "rank-bm25>=0.2.2",
     "mcp>=2.0",
     "anyio>=4.4",
+    "langgraph>=0.6",
 ]
 
 [project.optional-dependencies]
 azure = ["openai>=1.50"]
 gemini = ["google-genai>=1.20"]
 claude = ["anthropic>=0.40"]
-pgvector = ["psycopg[binary]>=3.1", "pgvector>=0.3"]
+pgvector = ["psycopg[binary]>=3.1", "pgvector>=0.3", "langgraph-checkpoint-postgres>=2.0"]
 azure-search = ["azure-search-documents>=11.6"]
 rerank = ["sentence-transformers>=3.0"]
 llm = ["openai>=1.50", "google-genai>=1.20", "anthropic>=0.40"]
 dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+finagent-chat = "finagent.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
