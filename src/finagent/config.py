@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -10,7 +11,7 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT_DIR / "data"
+DATA_DIR = Path(os.getenv("FINAGENT_DATA_DIR", str(ROOT_DIR / "data")))
 
 Provider = Literal["azure_openai", "gemini", "claude", "mock"]
 
@@ -66,6 +67,9 @@ class Settings(BaseSettings):
     confirmation_ttl_s: int = 300
     injection_threshold: float = 0.6
     guardrails_enabled: bool = True
+
+    # --- API ---
+    api_key: str = Field(default="", repr=False)
 
     # --- Observability ---
     trace_dir: str = "traces"

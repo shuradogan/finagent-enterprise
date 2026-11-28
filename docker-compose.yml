@@ -16,5 +16,33 @@ services:
       interval: 5s
       retries: 10
 
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://finagent:finagent@postgres:5432/finagent
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./traces:/app/traces
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "ui/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment:
+      FINAGENT_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on: [api]
+
+  web:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on: [api]
+
 volumes:
   pgdata:

@@ -1,4 +1,4 @@
-.PHONY: install test lint db ingest bench-retrieval mcp-core mcp-orders chat
+.PHONY: install test lint db ingest bench-retrieval mcp-core mcp-orders chat api ui web up
 
 install:
 	pip install -e ".[dev]"
@@ -26,3 +26,15 @@ mcp-orders:
 
 chat:
 	python -m finagent.cli --customer $${CUSTOMER:-C001}
+
+api:
+	uvicorn finagent.api.main:app --reload --port 8000
+
+ui:
+	FINAGENT_API_URL=http://localhost:8000 streamlit run ui/streamlit_app.py
+
+web:
+	cd frontend && npm install && npm run dev
+
+up:
+	docker compose up --build

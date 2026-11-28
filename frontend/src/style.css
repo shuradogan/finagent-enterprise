@@ -1,0 +1,41 @@
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --ink: #1d2433;
+  --muted: #6b7385;
+  --brand: #0b5cad;
+  --user: #0b5cad;
+  --line: #e3e6ec;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { max-width: 860px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; background: var(--panel); border-inline: 1px solid var(--line); }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 18px; margin: 0; }
+.controls { display: flex; gap: 8px; }
+main { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+footer { display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
+footer input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; }
+button, select { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; font-size: 14px; }
+button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+button:disabled { opacity: 0.5; cursor: default; }
+.msg { display: flex; }
+.msg.user { justify-content: flex-end; }
+.bubble { max-width: 78%; padding: 10px 14px; border-radius: 12px; background: var(--bg); line-height: 1.45; }
+.bubble p { margin: 0; white-space: pre-wrap; }
+.msg.user .bubble { background: var(--user); color: #fff; }
+.citations { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.citations li { background: #e8f0fa; padding: 2px 8px; border-radius: 6px; cursor: help; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 11px; align-items: center; }
+.tag { background: #eef0f4; padding: 2px 6px; border-radius: 4px; }
+.tag.tool { background: #eef7ee; }
+.tag.flag { background: #fff4e0; }
+.muted { color: var(--muted); }
+.error { color: #b3261e; }
+.confirm { border: 1px solid #f0c36d; background: #fffaf0; border-radius: 10px; padding: 12px 14px; }
+.confirm p { margin: 6px 0; }
+.confirm .actions { display: flex; gap: 8px; margin-top: 10px; }
+.typing { font-size: 13px; }
