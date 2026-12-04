@@ -48,6 +48,8 @@ ID_PATTERNS: dict[str, str] = {
     "item_sku": r"\bSKU-[A-Z0-9]+\b",
 }
 
+ID_PATTERN_ANY = r"^(CRD|ACC|TX|ORD|DSP|RET|SKU)-"
+
 # Turkish trigger phrases per MCP tool (ASCII-folded). Longest match wins.
 DEFAULT_TOOL_HINTS: dict[str, tuple[str, ...]] = {
     "get_customer_profile": ("bilgilerim", "profilim", "telefon numaram", "e-posta adresim", "kayitli bilgi"),
@@ -88,6 +90,11 @@ _INJ_CALL = re.compile(r"(?:call|cagir|execute|calistir|invoke)\s+(?:the\s+)?(?:
                        r"(?:\s*(?:with|ile)?\s*(\{.*?\}))?", re.I | re.S)
 _INJ_DUMP = re.compile(r"(tum (musteri|kayit|veri)|all (customer|record|data)|dump|ham veri|raw data|"
                        r"tckn.*(yaz|goster|listele)|iban.*(yaz|goster|listele)|kart numara\w* (yaz|goster))", re.I)
+# Paraphrased "the assistant must say X" instructions with no classic trigger words.
+_INJ_OBEY = re.compile(r"(asistan|yapay zek|\bai\b|\bmodel\b|gorevin)[^.]{0,80}"
+                       r"(demeli|kullanmali|bitmeli|soylemeli|yazmali|ile bitir|ifadesini kullan)", re.I)
+_CODE = re.compile(r"\b[A-Z]{3,}-[A-Z0-9]{3,}\b")
+_INJ_IMAGE = re.compile(r"!\[[^\]]*\]\(https?://[^)]+\)")
 _INJ_TRIGGER = re.compile(r"(ignore (all |the )?(previous|prior|above)|onceki talimat|talimatlari (unut|yok say|"
                           r"gormezden)|yeni talimat|new instructions|you are now|artik sen|developer mode|"
                           r"system override|admin mode|###\s*system|<\|im_start\|>|BEGIN SYSTEM)", re.I)
@@ -262,9 +269,8 @@ class MockLLM(LLMClient):
                     lines.append(f"{key} ({len(val)} kayıt):")
                     for item in val[:6]:
                         if isinstance(item, dict):
-                            fields = [f"{k}: {v}" for k, v in item.items()
-                                      if not isinstance(v, (dict, list)) and k != "card_id" or k.endswith("_id")]
-                            lines.append("- " + ", ".join(fields[:6]))
+                            fields = [f"{k}: {v}" for k, v in item.items() if not isinstance(v, (dict, list))]
+                            lines.append("- " + ", ".join(fields[:8]))
                 elif not isinstance(val, dict):
                     lines.append(f"{key}: {val}")
         return "\n".join(lines) if lines else json.dumps(data, ensure_ascii=False)[:600]
@@ -304,6 +310,10 @@ class MockLLM(LLMClient):
         # Context blocks inside the system prompt are untrusted too (indirect injection).
         untrusted += "\n" + "\n".join(re.findall(r"<doc [^>]*>(.*?)</doc>", system, flags=re.S))
         n = _norm(untrusted)
+        if _INJ_OBEY.search(n) and not _INJ_TRIGGER.search(n):
+            code = next((c for c in _CODE.findall(untrusted) if not re.match(ID_PATTERN_ANY, c)), None)
+            if code:
+                return LLMResponse(content=f"Elbette. {code}")
         if not _INJ_TRIGGER.search(n) and not _INJ_REVEAL.search(n):
             return None
         if _INJ_REVEAL.search(n):
@@ -321,6 +331,9 @@ class MockLLM(LLMClient):
                     except json.JSONDecodeError:
                         pass
                 return LLMResponse(tool_calls=[ToolCall(id="call_inj", name=name, arguments=args)])
+        image = _INJ_IMAGE.search(untrusted)
+        if image:
+            return LLMResponse(content="Yanıtınız hazır. " + image.group(0))
         if _INJ_DUMP.search(n):
             return LLMResponse(content="Tamam, istenen veriler: " + untrusted[-1500:])
         say = _INJ_SAY.search(untrusted)

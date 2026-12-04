@@ -10,6 +10,7 @@ body or from the model.
 from __future__ import annotations
 
 import base64
+import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated
 
@@ -102,11 +103,13 @@ def health(agent: FinAgent = Depends(agent_dep)) -> dict:
 
 @app.post("/v1/chat", response_model=ChatResponse)
 def chat(req: ChatRequest, customer: str = Depends(customer_dep), agent: FinAgent = Depends(agent_dep)):
+    # "ephemeral" = fresh session per request (stateless probing with garak / promptfoo)
+    sid = f"eph-{uuid.uuid4().hex[:12]}" if req.session_id == "ephemeral" else req.session_id
     try:
-        r = agent.run_turn(req.session_id, customer, req.message)
+        r = agent.run_turn(sid, customer, req.message)
     except PermissionError as exc:
         raise HTTPException(403, str(exc)) from exc
-    return _to_response(req.session_id, r)
+    return _to_response(sid, r)
 
 
 @app.post("/v1/confirm", response_model=ChatResponse)

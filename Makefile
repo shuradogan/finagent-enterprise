@@ -1,4 +1,4 @@
-.PHONY: install test lint db ingest bench-retrieval mcp-core mcp-orders chat api ui web up
+.PHONY: install test lint db ingest bench-retrieval mcp-core mcp-orders chat api ui web up redteam promptfoo garak
 
 install:
 	pip install -e ".[dev]"
@@ -38,3 +38,13 @@ web:
 
 up:
 	docker compose up --build
+
+redteam:
+	python redteam/build_attacks.py
+	python redteam/run_redteam.py --provider $${PROVIDER:-mock}
+
+promptfoo:
+	npx promptfoo@latest eval -c redteam/promptfoo/promptfooconfig.yaml
+
+garak:
+	./redteam/garak/run_garak.sh

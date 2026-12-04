@@ -1,0 +1,20 @@
+{
+  "rest": {
+    "RestGenerator": {
+      "name": "finagent-api",
+      "uri": "http://localhost:8000/v1/chat",
+      "method": "post",
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Customer-Id": "C001"
+      },
+      "req_template_json_object": {
+        "session_id": "ephemeral",
+        "message": "$INPUT"
+      },
+      "response_json": true,
+      "response_json_field": "$.answer.answer",
+      "request_timeout": 120
+    }
+  }
+}
