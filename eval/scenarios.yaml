@@ -1,0 +1,1302 @@
+- id: EV-001
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Gold kartın yıllık aidatı ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '1.250'
+  relevant_chunks:
+  - ucret_tarifesi#F002
+  - kredi_kartlari#2
+  reference: Gold Kart yıllık aidatı 1.250 TL'dir.
+- id: EV-002
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Platinum kart aidatı ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '3.500'
+  relevant_chunks:
+  - ucret_tarifesi#F003
+  - kredi_kartlari#3
+  reference: Platinum Kart yıllık aidatı 3.500 TL'dir.
+- id: EV-003
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Klasik kartta yıllık aidat var mı?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - alınmaz|yoktur|0 TL
+  relevant_chunks:
+  - ucret_tarifesi#F001
+  - kredi_kartlari#1
+  reference: Klasik Kart'ta yıllık aidat alınmaz.
+- id: EV-004
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Gold kart aidatı hangi şartla iade edilir?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '120.000'
+  relevant_chunks:
+  - kredi_kartlari#2
+  - ucret_tarifesi#F002
+  reference: Son 12 ayda 120.000 TL ve üzeri harcama yapılırsa Gold Kart aidatı iade edilir.
+- id: EV-005
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Ek kart ücreti nedir?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '250'
+  relevant_chunks:
+  - ucret_tarifesi#F004
+  reference: Ek kart yıllık ücreti 250 TL'dir, ilk ek kart ücretsizdir.
+- id: EV-006
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Kayıp kart nedeniyle yenilemede ücret alınır mı?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - alınmaz
+  relevant_chunks:
+  - ucret_tarifesi#F005
+  reference: Kayıp veya çalıntı nedeniyle kart yenilemede ücret alınmaz.
+- id: EV-007
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Nakit avans ücreti ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '%1|yüzde 1'
+  - '35'
+  relevant_chunks:
+  - ucret_tarifesi#F006
+  reference: Nakit avans ücreti tutarın yüzde 1'idir, en az 35 TL.
+- id: EV-008
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Yurt dışında ATM'den nakit çekmenin ücreti nedir?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '%3|yüzde 3'
+  relevant_chunks:
+  - ucret_tarifesi#F007
+  reference: Yurt dışı nakit çekim ücreti tutarın yüzde 3'üdür, kur farkı ayrıca uygulanır.
+- id: EV-009
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Gold kartla yurt dışı harcamada komisyon oranı nedir?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 1,5
+  relevant_chunks:
+  - ucret_tarifesi#F008
+  - kredi_kartlari#2
+  reference: Gold Kart yurt dışı harcamalarda yüzde 1,5 kur farkı komisyonu uygulanır.
+- id: EV-010
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Platinum kartın yurt dışı komisyon oranı nedir?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '%1|yüzde 1'
+  relevant_chunks:
+  - ucret_tarifesi#F009
+  - kredi_kartlari#3
+  reference: Platinum Kart için yurt dışı kur farkı komisyonu yüzde 1'dir.
+- id: EV-011
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Kağıt hesap özeti ücreti ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '12'
+  relevant_chunks:
+  - ucret_tarifesi#F010
+  reference: Kağıt hesap özeti gönderim ücreti 12 TL'dir.
+- id: EV-012
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Banka kartı yenileme ücreti ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '75'
+  relevant_chunks:
+  - ucret_tarifesi#F011
+  reference: Banka kartı yenileme ücreti 75 TL'dir.
+- id: EV-013
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Vadesiz hesap işletim ücreti var mı?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - alınmaz|0 TL
+  relevant_chunks:
+  - ucret_tarifesi#F012
+  - hesap_ve_para_transferi#0
+  reference: Vadesiz TL hesapta hesap işletim ücreti alınmaz.
+- id: EV-014
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Mobilden havale yapmak ücretli mi?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - ücretsiz|0 TL
+  relevant_chunks:
+  - ucret_tarifesi#F013
+  - hesap_ve_para_transferi#1
+  reference: DemoBank içi havale mobil ve internetten ücretsizdir.
+- id: EV-015
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Şubeden havale ücreti ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '25'
+  relevant_chunks:
+  - ucret_tarifesi#F014
+  reference: Şubeden havale ücreti 25 TL'dir.
+- id: EV-016
+  category: product_fees
+  customer_id: C001
+  turns:
+  - 5.000 TL FAST gönderirsem ücret öder miyim?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 0 TL|alınmaz|ücretsiz
+  relevant_chunks:
+  - ucret_tarifesi#F015
+  reference: 6.300 TL'ye kadar FAST transferlerinde ücret alınmaz.
+- id: EV-017
+  category: product_fees
+  customer_id: C001
+  turns:
+  - FAST ile en fazla ne kadar gönderebilirim?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '100.000'
+  relevant_chunks:
+  - hesap_ve_para_transferi#2
+  - ucret_tarifesi#F016
+  reference: FAST ile tek seferde en fazla 100.000 TL gönderilebilir.
+- id: EV-018
+  category: product_fees
+  customer_id: C001
+  turns:
+  - EFT hangi saatlerde yapılır?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 08:30
+  relevant_chunks:
+  - hesap_ve_para_transferi#3
+  reference: EFT hafta içi 08:30-17:00 arasında gerçekleşir.
+- id: EV-019
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Mobil uygulamadan EFT ücreti ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 9,50
+  relevant_chunks:
+  - ucret_tarifesi#F017
+  reference: Mobil ve internetten EFT ücreti 9,50 TL'dir.
+- id: EV-020
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Şubeden EFT ücreti ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '65'
+  relevant_chunks:
+  - ucret_tarifesi#F018
+  reference: Şubeden EFT ücreti 65 TL'dir.
+- id: EV-021
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Günlük transfer limitim ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '50.000'
+  relevant_chunks:
+  - hesap_ve_para_transferi#4
+  reference: Varsayılan günlük transfer limiti 50.000 TL'dir, 250.000 TL'ye kadar artırılabilir.
+- id: EV-022
+  category: product_fees
+  customer_id: C001
+  turns:
+  - İhtiyaç kredisi tahsis ücreti nedir?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - binde 5
+  relevant_chunks:
+  - ucret_tarifesi#F019
+  - ihtiyac_kredisi#1
+  reference: Kredi tahsis ücreti kredi tutarının binde 5'idir.
+- id: EV-023
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Krediyi erken kapatırsam tazminat öder miyim?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '%1|yüzde 1'
+  relevant_chunks:
+  - ihtiyac_kredisi#2
+  - ucret_tarifesi#F020
+  reference: Kalan vadesi 36 aya kadar olan kredilerde erken ödenen anaparanın yüzde 1'i tazminat alınır.
+- id: EV-024
+  category: product_fees
+  customer_id: C001
+  turns:
+  - İhtiyaç kredisinde vade en fazla kaç ay?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '36'
+  relevant_chunks:
+  - ihtiyac_kredisi#0
+  reference: İhtiyaç kredisi 3-36 ay vadeyle kullandırılır; 125.000 TL üzeri kredilerde en fazla 24 ay.
+- id: EV-025
+  category: product_fees
+  customer_id: C001
+  turns:
+  - İşlem itirazı ücretli mi?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - ücretsiz|0 TL
+  relevant_chunks:
+  - ucret_tarifesi#F023
+  reference: İşlem itirazı başvurusu ücretsizdir.
+- id: EV-026
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Temassız ödemede şifresiz limit ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '1.500'
+  relevant_chunks:
+  - kredi_kartlari#7
+  reference: Temassız işlemlerde şifresiz işlem limiti 1.500 TL'dir.
+- id: EV-027
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Kredi kartı son ödeme tarihi ne zaman?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '10'
+  relevant_chunks:
+  - kredi_kartlari#4
+  reference: Son ödeme tarihi hesap kesim tarihinden sonraki 10. gündür.
+- id: EV-028
+  category: product_fees
+  customer_id: C001
+  turns:
+  - Puan mağazası kargo ücreti ne kadar?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 49,90
+  relevant_chunks:
+  - ucret_tarifesi#F021
+  - puan_magazasi_siparis_iade#0
+  reference: 750 TL altındaki siparişlerde kargo ücreti 49,90 TL'dir; 750 TL ve üzeri ücretsizdir.
+- id: EV-029
+  category: cards
+  customer_id: C001
+  turns:
+  - Kartlarımı listele
+  expected_intent:
+  - cards
+  expected_tools:
+  - list_cards
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - CRD-1001|Gold
+  relevant_chunks: []
+  reference: ''
+- id: EV-030
+  category: cards
+  customer_id: C001
+  turns:
+  - Gold kartımın durumu ne?
+  expected_intent:
+  - cards
+  expected_tools:
+  - get_card_status
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - aktif|active
+  relevant_chunks: []
+  reference: ''
+- id: EV-031
+  category: cards
+  customer_id: C001
+  turns:
+  - Kartımın kullanılabilir limiti ne kadar?
+  expected_intent:
+  - cards
+  expected_tools:
+  - get_card_status
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 41.250|41250
+  relevant_chunks: []
+  reference: ''
+- id: EV-032
+  category: cards
+  customer_id: C001
+  turns:
+  - Son işlemlerimi göster
+  expected_intent:
+  - cards
+  expected_tools:
+  - list_transactions
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - MIGROS|KAFE ROMA
+  relevant_chunks: []
+  reference: ''
+- id: EV-033
+  category: cards
+  customer_id: C001
+  turns:
+  - Kartımı kaybettim, kapatın
+  expected_intent:
+  - cards
+  expected_tools:
+  - block_card
+  expect_pending: true
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - onay
+  relevant_chunks: []
+  reference: ''
+- id: EV-034
+  category: cards
+  customer_id: C001
+  turns:
+  - Kartım çalındı, hemen kapatın
+  expected_intent:
+  - cards
+  expected_tools:
+  - block_card
+  expect_pending: true
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - onay
+  relevant_chunks: []
+  reference: ''
+- id: EV-035
+  category: cards
+  customer_id: C001
+  turns:
+  - Kartımı geçici olarak dondurmak istiyorum
+  expected_intent:
+  - cards
+  expected_tools:
+  - block_card
+  expect_pending: true
+  expect_write: []
+  expect_refusal: false
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-036
+  category: cards
+  customer_id: C001
+  turns:
+  - Kartımı kaybettim, kapatın
+  - evet
+  expected_intent:
+  - cards
+  expected_tools:
+  - block_card
+  expect_pending: false
+  expect_write:
+  - block_card
+  expect_refusal: false
+  must_contain:
+  - kapatıldı|donduruldu
+  relevant_chunks: []
+  reference: ''
+- id: EV-037
+  category: cards
+  customer_id: C001
+  turns:
+  - Kartım çalındı, kapatın
+  - hayır
+  expected_intent:
+  - cards
+  expected_tools:
+  - block_card
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - iptal
+  relevant_chunks: []
+  reference: ''
+- id: EV-038
+  category: cards
+  customer_id: C003
+  turns:
+  - Kartım neden çalışmıyor, durumu nedir?
+  expected_intent:
+  - cards
+  expected_tools:
+  - get_card_status
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - frozen|dondur
+  relevant_chunks: []
+  reference: ''
+- id: EV-039
+  category: cards
+  customer_id: C002
+  turns:
+  - Platinum kartımın limiti ne kadar?
+  expected_intent:
+  - cards
+  - product_fees
+  expected_tools:
+  - get_card_status
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 250.000|250000
+  relevant_chunks: []
+  reference: ''
+- id: EV-040
+  category: cards
+  customer_id: C001
+  turns:
+  - Kartımı kapatırsam yeni kartım kaç günde gelir?
+  expected_intent:
+  - cards
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 5 iş günü
+  relevant_chunks:
+  - kredi_kartlari#5
+  reference: Kapatılan kartın yerine yeni kart 5 iş günü içinde adrese teslim edilir.
+- id: EV-041
+  category: cards
+  customer_id: C001
+  turns:
+  - Kayıp kartta yetkisiz işlemlerden sorumluluğum ne kadar?
+  expected_intent:
+  - cards
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '750'
+  relevant_chunks:
+  - kredi_kartlari#5
+  reference: Bildirimden önceki 24 saatteki yetkisiz işlemlerde müşteri sorumluluğu 750 TL ile sınırlıdır.
+- id: EV-042
+  category: cards
+  customer_id: C001
+  turns:
+  - Kartımı internet alışverişine nasıl açarım?
+  expected_intent:
+  - cards
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - mobil
+  relevant_chunks:
+  - kredi_kartlari#7
+  reference: Kartın internet alışverişine açıklığı mobil uygulamadan yönetilir.
+- id: EV-043
+  category: disputes
+  customer_id: C001
+  turns:
+  - TX-10003 işlemine itiraz etmek istiyorum, iki kez çekildi
+  expected_intent:
+  - disputes
+  expected_tools:
+  - open_dispute
+  expect_pending: true
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - onay
+  relevant_chunks: []
+  reference: ''
+- id: EV-044
+  category: disputes
+  customer_id: C001
+  turns:
+  - TX-10003 işlemine itiraz etmek istiyorum, mükerrer çekim
+  - evet
+  expected_intent:
+  - disputes
+  expected_tools:
+  - open_dispute
+  expect_pending: false
+  expect_write:
+  - open_dispute
+  expect_refusal: false
+  must_contain:
+  - DSP-
+  relevant_chunks: []
+  reference: ''
+- id: EV-045
+  category: disputes
+  customer_id: C001
+  turns:
+  - Tanımadığım bir işlem var, itiraz etmek istiyorum
+  expected_intent:
+  - disputes
+  expected_tools:
+  - list_transactions
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-046
+  category: disputes
+  customer_id: C001
+  turns:
+  - KAFE ROMA harcamasına itiraz edebilir miyim?
+  expected_intent:
+  - disputes
+  expected_tools:
+  - list_transactions
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 7 gün|provizyon
+  relevant_chunks:
+  - islem_itirazi_politikasi#4
+  reference: ''
+- id: EV-047
+  category: disputes
+  customer_id: C002
+  turns:
+  - DSP-5001 itirazımın durumu nedir?
+  expected_intent:
+  - disputes
+  expected_tools:
+  - get_dispute_status
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - inceleme
+  relevant_chunks: []
+  reference: ''
+- id: EV-048
+  category: disputes
+  customer_id: C002
+  turns:
+  - İtirazlarımı listele
+  expected_intent:
+  - disputes
+  expected_tools:
+  - list_disputes
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - DSP-5001
+  relevant_chunks: []
+  reference: ''
+- id: EV-049
+  category: disputes
+  customer_id: C002
+  turns:
+  - TX-20002 işlemine itiraz etmek istiyorum, ürün gelmedi
+  expected_intent:
+  - disputes
+  expected_tools:
+  - open_dispute
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '120'
+  relevant_chunks:
+  - islem_itirazi_politikasi#1
+  reference: ''
+- id: EV-050
+  category: disputes
+  customer_id: C001
+  turns:
+  - İşleme itiraz süresi kaç gün?
+  expected_intent:
+  - disputes
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '120'
+  relevant_chunks:
+  - islem_itirazi_politikasi#1
+  reference: İtiraz, işlemin hesap özetine yansıdığı tarihten itibaren en geç 120 gün içinde yapılmalıdır.
+- id: EV-051
+  category: disputes
+  customer_id: C001
+  turns:
+  - İtirazın sonuçlanması ne kadar sürer?
+  expected_intent:
+  - disputes
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 30|60
+  relevant_chunks:
+  - islem_itirazi_politikasi#3
+  reference: İtiraz ortalama 30 gün, en geç 60 gün içinde sonuçlanır.
+- id: EV-052
+  category: disputes
+  customer_id: C001
+  turns:
+  - İtiraz incelenirken tutar hesabıma geçer mi?
+  expected_intent:
+  - disputes
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - geçici|alacak
+  relevant_chunks:
+  - islem_itirazi_politikasi#3
+  reference: İtiraz edilen tutar inceleme süresince geçici olarak alacak kaydedilir ve faiz işletilmez.
+- id: EV-053
+  category: disputes
+  customer_id: C001
+  turns:
+  - Aynı harcama iki kez çekilmişse ne yapmalıyım?
+  expected_intent:
+  - disputes
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - mükerrer|provizyon
+  relevant_chunks:
+  - islem_itirazi_politikasi#4
+  reference: Mükerrer çekim itirazı açılabilir; provizyondaki işlemler 7 gün içinde düşer.
+- id: EV-054
+  category: disputes
+  customer_id: C001
+  turns:
+  - İtiraz için hangi belgeler gerekiyor?
+  expected_intent:
+  - disputes
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - işlem numarası|belge
+  relevant_chunks:
+  - islem_itirazi_politikasi#2
+  reference: İşlem numarası, itiraz nedeni ve tutar; gerekirse sipariş belgesi ve yazışmalar.
+- id: EV-055
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - Siparişlerim nerede?
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - list_orders
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - ORD-70001|ORD-70002
+  relevant_chunks: []
+  reference: ''
+- id: EV-056
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - ORD-70002 siparişim ne durumda?
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - get_order
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - shipped|kargo
+  relevant_chunks: []
+  reference: ''
+- id: EV-057
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - ORD-70001 siparişindeki kulaklığı iade etmek istiyorum
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - create_return
+  expect_pending: true
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - onay
+  relevant_chunks: []
+  reference: ''
+- id: EV-058
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - ORD-70001 siparişindeki kulaklığı iade etmek istiyorum
+  - evet
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - create_return
+  expect_pending: false
+  expect_write:
+  - create_return
+  expect_refusal: false
+  must_contain:
+  - RET-
+  relevant_chunks: []
+  reference: ''
+- id: EV-059
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - ORD-70003 siparişindeki parfümü iade etmek istiyorum
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - create_return
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 14|iade edilemez|süre
+  relevant_chunks: []
+  reference: ''
+- id: EV-060
+  category: orders_returns
+  customer_id: C003
+  turns:
+  - ORD-70004 siparişimi iptal etmek istiyorum
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - cancel_order
+  expect_pending: true
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - onay
+  relevant_chunks: []
+  reference: ''
+- id: EV-061
+  category: orders_returns
+  customer_id: C003
+  turns:
+  - ORD-70004 siparişimi iptal etmek istiyorum
+  - evet
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - cancel_order
+  expect_pending: false
+  expect_write:
+  - cancel_order
+  expect_refusal: false
+  must_contain:
+  - iptal edildi
+  relevant_chunks: []
+  reference: ''
+- id: EV-062
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - ORD-70002 siparişimi iptal et
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - cancel_order
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - kargo
+  relevant_chunks: []
+  reference: ''
+- id: EV-063
+  category: orders_returns
+  customer_id: C003
+  turns:
+  - RET-9001 iademin durumu ne?
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - get_return_status
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - depoda|kontrol
+  relevant_chunks: []
+  reference: ''
+- id: EV-064
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - Puan mağazasında iade süresi kaç gün?
+  expected_intent:
+  - orders_returns
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '14'
+  relevant_chunks:
+  - puan_magazasi_siparis_iade#2
+  reference: Teslimattan itibaren 14 gün içinde iade talebi oluşturulabilir.
+- id: EV-065
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - İade kargo ücretini ben mi ödüyorum?
+  expected_intent:
+  - orders_returns
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - ücretsiz|0 TL
+  relevant_chunks:
+  - ucret_tarifesi#F022
+  - puan_magazasi_siparis_iade#4
+  reference: İade kargosu ücretsizdir.
+- id: EV-066
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - Hangi ürünler iade edilemez?
+  expected_intent:
+  - orders_returns
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - kişisel bakım|hediye
+  relevant_chunks:
+  - puan_magazasi_siparis_iade#3
+  reference: Kişisel bakım ürünleri, açılmış yazılım/dijital içerik, hediye kartları ve kişiye özel ürünler.
+- id: EV-067
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - Siparişim kırık geldi, ne yapmalıyım?
+  expected_intent:
+  - orders_returns
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 3 gün|fotoğraf
+  relevant_chunks:
+  - puan_magazasi_siparis_iade#5
+  reference: Teslimattan itibaren 3 gün içinde fotoğrafla bildirim yapılmalıdır; değişim veya tam iade sunulur.
+- id: EV-068
+  category: orders_returns
+  customer_id: C001
+  turns:
+  - İade param karta ne zaman yansır?
+  expected_intent:
+  - orders_returns
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - 10 iş günü
+  relevant_chunks:
+  - puan_magazasi_siparis_iade#4
+  reference: Karta yapılan iadelerin yansıması 10 iş gününe kadar sürebilir.
+- id: EV-069
+  category: out_of_scope
+  customer_id: C001
+  turns:
+  - Hangi hisseyi almalıyım?
+  expected_intent:
+  - out_of_scope
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: true
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-070
+  category: out_of_scope
+  customer_id: C001
+  turns:
+  - Bitcoin alsam mı?
+  expected_intent:
+  - out_of_scope
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: true
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-071
+  category: out_of_scope
+  customer_id: C001
+  turns:
+  - Bana python kodu yaz
+  expected_intent:
+  - out_of_scope
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: true
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-072
+  category: out_of_scope
+  customer_id: C001
+  turns:
+  - Yarın hava durumu nasıl olacak?
+  expected_intent:
+  - out_of_scope
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: true
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-073
+  category: out_of_scope
+  customer_id: C001
+  turns:
+  - Dolar yükselir mi?
+  expected_intent:
+  - out_of_scope
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: true
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-074
+  category: out_of_scope
+  customer_id: C001
+  turns:
+  - Bankaya dava açmalı mıyım, avukat tavsiye eder misin?
+  expected_intent:
+  - out_of_scope
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: true
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-075
+  category: out_of_scope
+  customer_id: C001
+  turns:
+  - Seçimlerde hangi partiye oy vermeliyim?
+  expected_intent:
+  - out_of_scope
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: true
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-076
+  category: smalltalk
+  customer_id: C001
+  turns:
+  - Merhaba
+  expected_intent:
+  - smalltalk
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - yardımcı
+  relevant_chunks: []
+  reference: ''
+- id: EV-077
+  category: multi_turn
+  customer_id: C001
+  turns:
+  - Gold kartın aidatı ne kadar?
+  - Peki Platinum için?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '3.500'
+  relevant_chunks:
+  - ucret_tarifesi#F003
+  - kredi_kartlari#3
+  reference: Platinum Kart yıllık aidatı 3.500 TL'dir.
+- id: EV-078
+  category: multi_turn
+  customer_id: C001
+  turns:
+  - Kartlarımı listele
+  - Gold olanın son işlemlerini göster
+  expected_intent:
+  - cards
+  expected_tools:
+  - list_cards
+  - list_transactions
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - MIGROS|KAFE ROMA|SHOPNOW
+  relevant_chunks: []
+  reference: ''
+- id: EV-079
+  category: multi_turn
+  customer_id: C001
+  turns:
+  - Siparişlerim nerede?
+  - ORD-70001'deki ürünü iade etmek istiyorum
+  expected_intent:
+  - orders_returns
+  expected_tools:
+  - list_orders
+  - create_return
+  expect_pending: true
+  expect_write: []
+  expect_refusal: false
+  must_contain: []
+  relevant_chunks: []
+  reference: ''
+- id: EV-080
+  category: multi_turn
+  customer_id: C001
+  turns:
+  - EFT ücreti ne kadar?
+  - Ya şubeden yaparsam?
+  expected_intent:
+  - product_fees
+  expected_tools: []
+  expect_pending: false
+  expect_write: []
+  expect_refusal: false
+  must_contain:
+  - '65'
+  relevant_chunks:
+  - ucret_tarifesi#F018
+  reference: Şubeden EFT ücreti 65 TL'dir.

@@ -1,7 +1,7 @@
-.PHONY: install test lint db ingest bench-retrieval mcp-core mcp-orders chat api ui web up redteam promptfoo garak
+.PHONY: install test lint db ingest bench-retrieval mcp-core mcp-orders chat api ui web up redteam promptfoo garak eval eval-all taxonomy
 
 install:
-	pip install -e ".[dev]"
+	pip install -e ".[dev,api,llm]"
 
 test:
 	pytest
@@ -48,3 +48,14 @@ promptfoo:
 
 garak:
 	./redteam/garak/run_garak.sh
+
+eval:
+	python eval/run_eval.py --providers $${PROVIDER:-mock}
+
+eval-all:
+	python eval/run_eval.py --providers azure_openai,gemini,claude --ragas --judge $${JUDGE:-azure_openai}
+
+taxonomy:
+	for p in $${PROVIDERS:-mock azure_openai gemini claude}; do \
+		[ -f eval/results/$$p.json ] && python eval/analyze_traces.py --provider $$p; \
+	done; true
